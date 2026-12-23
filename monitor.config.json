@@ -1,0 +1,77 @@
+{
+  "baseUrl": "http://127.0.0.1:4173",
+  "startDemo": true,
+  "timeoutMs": 10000,
+  "ui": [
+    {
+      "name": "Homepage desktop",
+      "path": "/",
+      "status": 200,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "selectors": [
+        {
+          "selector": "h1",
+          "text": "QA Health Demo"
+        },
+        {
+          "selector": "a[href='/about']",
+          "text": "About"
+        }
+      ],
+      "links": [
+        "/about"
+      ],
+      "noPageErrors": true,
+      "noHorizontalScroll": true
+    },
+    {
+      "name": "Homepage mobile",
+      "path": "/",
+      "status": 200,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "selectors": [
+        {
+          "selector": "h1",
+          "text": "QA Health Demo"
+        }
+      ],
+      "noPageErrors": true,
+      "noHorizontalScroll": true
+    }
+  ],
+  "api": [
+    {
+      "name": "Health endpoint",
+      "path": "/api/health",
+      "status": 200,
+      "maxLatencyMs": 2000,
+      "contentType": "application/json",
+      "requiredFields": [
+        "status",
+        "service"
+      ],
+      "expected": {
+        "status": "ok"
+      }
+    },
+    {
+      "name": "Unknown API route",
+      "path": "/api/does-not-exist",
+      "status": 404,
+      "maxLatencyMs": 2000,
+      "contentType": "application/json",
+      "requiredFields": [
+        "error"
+      ],
+      "expected": {
+        "error": "not_found"
+      }
+    }
+  ]
+}
