@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   smoke:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -52,3 +52,24 @@ jobs:
       - name: Mark run failed if checks failed
         if: always() && steps.monitor.outcome == 'failure'
         run: exit 1
+  dashboard:
+    if: always() && vars.DEPLOY_PAGES == 'true' && needs.smoke.result != 'cancelled'
+    needs: smoke
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - name: Deploy dashboard
+        uses: actions/deploy-pages@v4
+        id: deployment
