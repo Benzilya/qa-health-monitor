@@ -118,5 +118,35 @@
         "latencyMs": 2
       }
     ]
+  },
+  {
+    "id": "51943024408-1",
+    "time": "2026-12-26T11:45:58.154Z",
+    "results": [
+      {
+        "name": "Homepage desktop",
+        "type": "UI",
+        "passed": true,
+        "latencyMs": 87
+      },
+      {
+        "name": "Homepage mobile",
+        "type": "UI",
+        "passed": true,
+        "latencyMs": 47
+      },
+      {
+        "name": "Health endpoint",
+        "type": "API",
+        "passed": true,
+        "latencyMs": 15
+      },
+      {
+        "name": "Unknown API route",
+        "type": "API",
+        "passed": true,
+        "latencyMs": 3
+      }
+    ]
   }
 ]
